@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas</title>
+</head>
+<body>
+
+    <input type="text" id="campoTexto" placeholder="Digite algo">
+    <button id="botao">Adicionar</button>
+    <button id="botaoLimpar">Limpar</button>
+
+    <ul id="lista"></ul>
+
+    <script>
+        const input = document.getElementById('campoTexto');
+        const botao = document.getElementById('botao');
+        const botaoLimpar = document.getElementById('botaoLimpar');
+        const lista = document.getElementById('lista');
+
+        botao.onclick = function () {
+            const texto = input.value.trim();
+            if (texto === '') return;
+
+            const li = document.createElement('li');
+
+            const span = document.createElement('span');
+            span.textContent = texto;
+
+            span.onclick = function () {
+                span.style.textDecoration =
+                    span.style.textDecoration === 'line-through'
+                        ? 'none'
+                        : 'line-through';
+            };
+
+            const btn = document.createElement('button');
+            btn.textContent = 'Remover';
+
+            btn.onclick = function () {
+                li.remove();
+            };
+
+            li.appendChild(span);
+            li.appendChild(btn);
+            lista.appendChild(li);
+
+            input.value = '';
+        };
+
+        botaoLimpar.onclick = function () {
+            lista.innerHTML = '';
+        };
+    </script>
+
+</body>
+</html>
